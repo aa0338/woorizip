@@ -82,7 +82,7 @@ public class NoticeController {
 	}
 	
 	//==============파일 다운로드===================
-	@GetMapping("/{postNo}/file/{fileNo}")
+	@GetMapping("/{postNo}/filedown/{fileNo}")
 	public ResponseEntity<Resource> downloadFile(
 			@PathVariable Integer postNo,
 			@PathVariable Integer fileNo) throws Exception {
