@@ -19,7 +19,7 @@ import org.team4p.woorizip.facility.service.FacilityService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-@RestController
+//@RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/facilities")
 public class FacilityController {

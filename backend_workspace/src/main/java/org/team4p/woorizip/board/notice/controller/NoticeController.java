@@ -35,7 +35,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Validated
-@RestController
+//@RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/notice")
 public class NoticeController {
