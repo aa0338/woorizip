@@ -19,7 +19,7 @@ import org.team4p.woorizip.facility.jpa.repository.FacilityRepository;
 
 import lombok.RequiredArgsConstructor;
 
-@Service
+//@Service
 @RequiredArgsConstructor
 public class FacilityServiceImpl implements FacilityService {
 	
@@ -68,19 +68,19 @@ public class FacilityServiceImpl implements FacilityService {
 	            .facilityRsvnUnitMinutes(dto.getFacilityRsvnUnitMinutes())
 	            .facilityMaxDurationMinutes(dto.getFacilityMaxDurationMinutes())
 	            .build();
-		
-		// 이미지 입력
-	    if (dto.getImages() != null) {
-	        for (FacilityImageDTO imageDto : dto.getImages()) {
-	        	FacilityImageEntity imageEntity = FacilityImageEntity.builder()
-	                    .facilityOriginalImageName(imageDto.getFacilityOriginalImageName())
-	                    .facilityStoredImageName(imageDto.getFacilityStoredImageName())
-	                    .facilityNo(facility)
-	                    .build();
-	            facility.getImages().add(imageEntity);
-	        }
-	    }
-	    
+//		
+//		// 이미지 입력
+//	    if (dto.getImages() != null) {
+//	        for (FacilityImageDTO imageDto : dto.getImages()) {
+//	        	FacilityImageEntity imageEntity = FacilityImageEntity.builder()
+//	                    .facilityOriginalImageName(imageDto.getFacilityOriginalImageName())
+//	                    .facilityStoredImageName(imageDto.getFacilityStoredImageName())
+//	                    .facilityNo(facility)
+//	                    .build();
+//	            facility.getImages().add(imageEntity);
+//	        }
+//	    }
+//	    
 	    facilityRepository.save(facility);
 		return;
 	}

@@ -30,20 +30,24 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+<<<<<<< Updated upstream
 @Entity
 @Table(name = "tb_fm_list")
+=======
+//@Entity
+>>>>>>> Stashed changes
 @Getter
 @Setter
 @Builder
 @AllArgsConstructor
-@NoArgsConstructor
+//@NoArgsConstructor
 public class FacilityEntity {
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private String facilityNo;
 	
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "house_no")
+//	@ManyToOne(fetch = FetchType.LAZY)
+//	@JoinColumn(name = "house_no")
 	private String houseNo;
 	
 	@Column(name = "facility_name")
@@ -91,6 +95,7 @@ public class FacilityEntity {
 	@Column(name = "facility_max_duration_minutes")
 	private Integer facilityMaxDurationMinutes;
 	
+<<<<<<< Updated upstream
 	@Builder.Default
 	@OneToMany(mappedBy = "facility", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<FacilityImageEntity> images = new ArrayList<>();
@@ -114,4 +119,9 @@ public class FacilityEntity {
 		 // 이미지 변동 추가
 		 this.facilityUpdatedAt = LocalDateTime.now();
 	}
+=======
+//	@Builder.Default
+//	@OneToMany(mappedBy = "facility", cascade = CascadeType.ALL)
+	private List<FacilityImageEntity> images;
+>>>>>>> Stashed changes
 }
