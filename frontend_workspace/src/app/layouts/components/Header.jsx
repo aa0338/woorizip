@@ -21,6 +21,8 @@ import {
   DropdownItem,
 } from 'reactstrap';
 
+import styles from './Header.module.css';
+
 export default function Header() {
   const [collapseClasses, setCollapseClasses] = useState('');
   const [userName, setUserName] = useState('');
@@ -73,10 +75,10 @@ export default function Header() {
     };
   }, [token]);
 
-  useEffect(() => {
-    let headroom = new Headroom(document.getElementById('navbar-main'));
-    headroom.init();
-  }, []);
+  // useEffect(() => {
+  //   let headroom = new Headroom(document.getElementById('navbar-main'));
+  //   headroom.init();
+  // }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('accessToken');
@@ -87,13 +89,13 @@ export default function Header() {
   };
 
   return (
-    <header className="header-global">
+    <header className={styles.headerGlobal}>
       <Navbar
-        className="navbar-main navbar-transparent navbar-light headroom"
+        className={`navbar-main navbar-light headroom ${styles.navbar}`}
         expand="lg"
         id="navbar-main"
       >
-        <Container>
+        <Container fluid className={styles.inner}>
           <NavbarBrand className="mr-lg-5" to="/" tag={Link}>
             <img src={logo} alt="우리집 로고" style={{ height: '40px' }} />
           </NavbarBrand>
