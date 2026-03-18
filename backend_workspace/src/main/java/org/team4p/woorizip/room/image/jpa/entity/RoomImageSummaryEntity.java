@@ -36,7 +36,7 @@ public class RoomImageSummaryEntity {
 	private LocalDateTime updatedAt;
 	
 	@Column(name="image_summary")
-	private String reviewSummary;
+	private String imageSummary;
 	
 	@Column(name="last_error_message")
 	private String lastErrorMessage;
